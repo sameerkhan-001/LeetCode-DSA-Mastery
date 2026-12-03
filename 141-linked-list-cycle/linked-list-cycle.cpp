@@ -8,17 +8,16 @@
  */
 class Solution {
 public:
-    // Pattern :- Slow & Fast pointer approach (Floyd’s Cycle Detection)
-    bool hasCycle(ListNode* head) {
+    bool hasCycle(ListNode *head) {
         ListNode* slow = head;
         ListNode* fast = head;
-        while (fast != NULL && fast->next != NULL) {
-            slow = slow->next;       // move +1
-            fast = fast->next->next; // move +2
-            if (slow == fast) { //if slow == true it means there is a cycle
-                return true;
-            }
+
+        while(fast != NULL && fast->next != NULL) {
+            slow = slow->next;
+            fast = fast->next->next;
+
+            if(slow == fast) return true;
         }
-        return false;   //there are no cycle 
+        return false;
     }
 };
