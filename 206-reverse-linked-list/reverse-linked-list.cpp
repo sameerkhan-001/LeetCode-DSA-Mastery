@@ -10,16 +10,16 @@
  */
 class Solution {
 public:
-    //Pattern:-> reverse LL using three pointer (Classical Approach)
     ListNode* reverseList(ListNode* head) {
         ListNode* curr = head;
         ListNode* prev = NULL;
-        ListNode* next = NULL;
+        ListNode* currNext = NULL;
+
         while(curr != NULL) {
-            next = curr->next;
+            currNext = curr->next;
             curr->next = prev;
             prev = curr;
-            curr = next;
+            curr = currNext;
         }
         return prev;
     }
