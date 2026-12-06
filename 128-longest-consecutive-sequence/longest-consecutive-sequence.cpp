@@ -1,22 +1,24 @@
 class Solution {
 public:
-    //Pattern :-> Unordered Set
     int longestConsecutive(vector<int>& nums) {
-        
-        unordered_set<int> st(nums.begin(), nums.end());
 
-        int ans = 0;
+        unordered_set<int> st;
+        int maxLen = 0; //store maximum consecutive sequence
+
+        for(auto it : nums) st.insert(it); //insert all nums's ele into the set
 
         for(auto it : st) {
-            if(st.find(it-1) == st.end()) { //it is the starting point of curr seq
-                int len = 1;
-                while(st.find(it+len) != st.end()) {    //we got another seq ele
-                    len++; //increase seq len
+
+            //Not found means it is the starting point
+            if(st.find(it-1) == st.end()) {
+                int len = 0;
+
+                while(st.find(len + it) != st.end()) {
+                    len++;
                 }
-                ans = max(ans, len);    //store max len of seq
+                maxLen = max(maxLen, len);
             }
         }
-
-        return ans; //return maximum len of seq
+        return maxLen;
     }
 };
